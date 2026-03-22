@@ -1,0 +1,55 @@
+<script>
+
+function calculatePlan(){
+
+let income = Number(document.getElementById("income").value);
+let emi = Number(document.getElementById("emi").value);
+let goal = Number(document.getElementById("goal").value);
+let years = Number(document.getElementById("years").value);
+
+let parents = Number(document.getElementById("parents").value);
+let kids = Number(document.getElementById("kids").value);
+let spouse = document.getElementById("spouse").value;
+let city = document.getElementById("city").value;
+let risk = document.getElementById("risk").value;
+
+let dependents = parents + kids + (spouse=="non"?1:0);
+
+// Expense
+let expense = income*0.5 + dependents*5000;
+
+// Emergency
+let emergency = expense*6;
+
+// EMI ratio
+let emiRatio = (emi/income)*100;
+
+// Financial score
+let score = 100 - emiRatio - (dependents*5);
+
+// Inflation goal
+let inflation = 0.06;
+let futureGoal = goal * Math.pow(1+inflation, years);
+
+// SIP
+let r = 0.12/12;
+let n = years*12;
+
+let sip = futureGoal / (((Math.pow(1+r,n)-1)/r)*(1+r));
+
+// Portfolio
+let equity = risk=="high"?0.8 : risk=="medium"?0.6 : 0.3;
+let debt = 1 - equity;
+
+// Output
+document.getElementById("output").innerHTML = `
+<h3>Financial Score: ${score.toFixed(0)}</h3>
+<p>Expense: ₹${expense}</p>
+<p>Emergency Fund: ₹${emergency}</p>
+<p>SIP: ₹${sip.toFixed(0)}</p>
+<p>Equity: ${(equity*100)}%</p>
+`;
+
+}
+
+</script>
